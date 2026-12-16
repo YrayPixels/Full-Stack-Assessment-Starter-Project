@@ -44,5 +44,6 @@ Senior: POST /api/auth/login, GET /api/tasks?status=pending&page=1&limit=10, POS
 - sql/01_task.sql — schema, sample rows and the required SELECT queries.
 - task list, create form, complete/delete actions, loading and error states.
 - unit tests for the utilities and API tests for `POST /api/tasks`.
+- Created a functional List component for better rendering
 
 To run the test , run cd backend , and run `npm run test`
