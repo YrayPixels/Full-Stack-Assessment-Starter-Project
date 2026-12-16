@@ -39,8 +39,10 @@ Senior: POST /api/auth/login, GET /api/tasks?status=pending&page=1&limit=10, POS
 
 ## Implemented (Junior track)
 
-- `backend/utils/task.utils.js` — pure task utilities (`getCompletedTasks`, `countPendingTasks`, `getHighPriorityTasks`, `sortTasksByTitle`, `summary`).
-- `backend/src/tasks.js` + `backend/utils/db/task.utils.db.js` — the five JSON CRUD endpoints backed by PostgreSQL.
-- `sql/01_task.sql` — schema, sample rows and the required SELECT queries.
-- `frontend/src/App.jsx` — task list, create form, complete/delete actions, loading and error states.
-- `backend/tests/` — unit tests for the utilities and API tests for `POST /api/tasks`.
+- pure task utilities (`getCompletedTasks`, `countPendingTasks`, `getHighPriorityTasks`, `sortTasksByTitle`, `summary`).
+- the five JSON CRUD endpoints backed by PostgreSQL.
+- sql/01_task.sql — schema, sample rows and the required SELECT queries.
+- task list, create form, complete/delete actions, loading and error states.
+- unit tests for the utilities and API tests for `POST /api/tasks`.
+
+To run the test , run cd backend , and run `npm run test`
