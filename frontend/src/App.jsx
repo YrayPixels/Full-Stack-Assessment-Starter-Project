@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import React,{ useEffect, useState } from 'react';
+import { API_URL } from '../consts/constants';
+import { completeTask, deleteTask } from '../utils/task.utils';
 
-const API_URL = 'http://localhost:3001/api/tasks';
+
+
 
 export default function App() {
   const [tasks, setTasks] = useState([]);
@@ -65,20 +68,7 @@ export default function App() {
   async function handleComplete(task) {
     setError('');
     try {
-      const res = await fetch(`${API_URL}/${task.id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: task.title,
-          description: task.description,
-          status: 'completed',
-          priority: task.priority,
-        }),
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || `Failed to update task (${res.status})`);
-      }
+      await completeTask(API_URL, task);
       await loadTasks();
     } catch (err) {
       setError(err.message);
@@ -88,8 +78,7 @@ export default function App() {
   async function handleDelete(task) {
     setError('');
     try {
-      const res = await fetch(`${API_URL}/${task.id}`, { method: 'DELETE' });
-      if (!res.ok) throw new Error(`Failed to delete task (${res.status})`);
+      await deleteTask(API_URL,task);
       await loadTasks();
     } catch (err) {
       setError(err.message);

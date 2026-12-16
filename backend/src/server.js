@@ -10,14 +10,13 @@ app.use('/api/tasks', tasksRouter);
 // TODO (Senior): Mount authentication and user-task routes here.
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 
-// Return consistent JSON errors (never HTML/stack traces) for malformed JSON
-// bodies and unexpected failures.
+
 app.use((err, _req, res, _next) => {
-  if (err.type === 'entity.parse.failed') {
-    return res.status(400).json({ error: 'Invalid JSON body' });
-  }
-  console.error(err);
-  return res.status(500).json({ error: 'Internal server error' });
+    if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({ error: 'Invalid JSON body' });
+    }
+    console.error(err);
+    return res.status(500).json({ error: 'Internal server error' });
 });
 
 const port = Number(process.env.PORT || 3001);
