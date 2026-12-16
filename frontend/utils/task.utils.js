@@ -2,8 +2,8 @@
 const API_URL = import.meta.env.REACT_APP_API_URL;
 
 
-const createTask = async (title, description, priority) => {
-    const res = await fetch(API_URL, {
+const createTask = async (url, title, description, priority) => {
+    const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

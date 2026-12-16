@@ -1,6 +1,6 @@
 import React,{ useEffect, useState } from 'react';
 import { API_URL } from '../consts/constants';
-import { completeTask, deleteTask } from '../utils/task.utils';
+import { completeTask, createTask, deleteTask } from '../utils/task.utils';
 
 
 
@@ -41,19 +41,7 @@ export default function App() {
     setSubmitting(true);
     setError('');
     try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: title.trim(),
-          description: description.trim() || null,
-          priority,
-        }),
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || `Failed to create task (${res.status})`);
-      }
+      await createTask(API_URL, title, description, priority);
       setTitle('');
       setDescription('');
       setPriority('medium');
