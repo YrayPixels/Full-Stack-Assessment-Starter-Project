@@ -1,7 +1,3 @@
-
-const API_URL = import.meta.env.REACT_APP_API_URL;
-
-
 const createTask = async (url, title, description, priority) => {
     const res = await fetch(url, {
         method: 'POST',
@@ -18,15 +14,16 @@ const createTask = async (url, title, description, priority) => {
     }
 }
 
-const completeTask = async (url, task) => {
+const updateTask = async (url, task, changes) => {
     const res = await fetch(`${url}/${task.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             title: task.title,
             description: task.description,
-            status: 'completed',
+            status: task.status,
             priority: task.priority,
+            ...changes,
         }),
     });
     if (!res.ok) {
@@ -35,17 +32,17 @@ const completeTask = async (url, task) => {
     }
 }
 
-const updateTask = async (task) => {
+const completeTask = async (url, task) => {
+    await updateTask(url, task, { status: 'completed' });
+}
 
+const uncompleteTask = async (url, task) => {
+    await updateTask(url, task, { status: 'pending' });
 }
 
 const deleteTask = async (url, task) => {
-    console.log('Deleting task:', task);
-    console.log(API_URL);
     const res = await fetch(`${url}/${task.id}`, { method: 'DELETE' });
     if (!res.ok) throw new Error(`Failed to delete task (${res.status})`);
-
 }
 
-
-export { createTask, completeTask, updateTask, deleteTask };
+export { createTask, completeTask, uncompleteTask, updateTask, deleteTask };
