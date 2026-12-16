@@ -22,6 +22,7 @@ export function List({
   handleUncomplete,
   handleDelete,
 }) {
+
   if (isEditing) {
     return (
       <li key={task.id} style={itemStyle}>

@@ -155,12 +155,14 @@ export default function App() {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           style={{ flex: '1 1 160px', padding: 8 }}
+          required
         />
         <input
           placeholder="Description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           style={{ flex: '2 1 240px', padding: 8 }}
+          required
         />
         <select value={priority} onChange={(e) => setPriority(e.target.value)} style={{ padding: 8 }}>
           <option value="low">Low</option>
